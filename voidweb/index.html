@@ -22,10 +22,10 @@
 <style>
 :root {
   --bg: #040509;
-  --panel: rgba(9, 11, 18, 0.88);
+  --panel: rgba(9, 11, 18, 0.94);
   --line: #1a1f2e;
   --text: #c3c9e0;
-  --dim: #6c7290;
+  --dim: #9299b8;
   --white: #f2f4ff;
   --drift: #8fa2ff;
   --astral: #8fe3ff;
@@ -183,7 +183,7 @@ section { padding: 72px 0; scroll-margin-top: 58px; }
 @media (max-width: 620px) { .freebie .ghost { width: 100%; justify-content: center; } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.list li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: baseline; }
+.list li { display: grid; grid-template-columns: 122px 1fr; gap: 16px; align-items: baseline; }
 .list .k { color: var(--accent); }
 .list .k .px { --s: 2px; }
 .crop {
@@ -280,6 +280,9 @@ footer p { margin: 4px 0; }
   .plugin figcaption { margin-top: 18px; font-size: 12px; }
   .hero .cta { margin-top: 16px; }
   .hero .cta .btn.big .px { --s: 3px; }
+}
+@media (max-width: 359px) {
+  .stick .px, .card .name .px, .hero .cta .btn.big .px { --s: 2.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -469,12 +472,24 @@ const launchOn = () => Date.now() < LAUNCH.ends;
 const FONT = {"A":[14,17,17,31,17,17,17],"B":[30,17,17,30,17,17,30],"C":[14,17,16,16,16,17,14],"D":[30,17,17,17,17,17,30],"E":[31,16,16,30,16,16,31],"F":[31,16,16,30,16,16,16],"G":[14,17,16,23,17,17,15],"H":[17,17,17,31,17,17,17],"I":[14,4,4,4,4,4,14],"J":[7,2,2,2,2,18,12],"K":[17,18,20,24,20,18,17],"L":[16,16,16,16,16,16,31],"M":[17,27,21,21,17,17,17],"N":[17,17,25,21,19,17,17],"O":[14,17,17,17,17,17,14],"P":[30,17,17,30,16,16,16],"Q":[14,17,17,17,21,18,13],"R":[30,17,17,30,20,18,17],"S":[15,16,16,14,1,1,30],"T":[31,4,4,4,4,4,4],"U":[17,17,17,17,17,17,14],"V":[17,17,17,17,17,10,4],"W":[17,17,17,21,21,21,10],"X":[17,17,10,4,10,17,17],"Y":[17,17,17,10,4,4,4],"Z":[31,1,2,4,8,16,31],"0":[14,17,19,21,25,17,14],"1":[4,12,4,4,4,4,14],"2":[14,17,1,2,4,8,31],"3":[31,2,4,2,1,17,14],"4":[2,6,10,18,31,2,2],"5":[31,16,30,1,1,17,14],"6":[6,8,16,30,17,17,14],"7":[31,1,2,4,8,8,8],"8":[14,17,17,14,17,17,14],"9":[14,17,17,15,1,2,12],".":[0,0,0,0,0,12,12],",":[0,0,0,0,12,4,8],":":[0,12,12,0,12,12,0],"/":[0,1,2,4,8,16,0],"-":[0,0,0,31,0,0,0],"+":[0,4,4,31,4,4,0],"#":[10,10,31,10,31,10,10],"%":[24,25,2,4,8,19,3],"(":[2,4,8,8,8,4,2],")":[8,4,2,2,2,4,8],"<":[2,4,8,16,8,4,2],">":[8,4,2,1,2,4,8],"[":[14,8,8,8,8,8,14],"]":[14,2,2,2,2,2,14],"!":[4,4,4,4,4,0,4],"?":[14,17,1,2,4,0,4],"_":[0,0,0,0,0,0,31],"=":[0,0,31,0,31,0,0],"*":[0,4,21,14,21,4,0],"|":[4,4,4,4,4,4,4],"▶":[8,12,14,15,14,12,8],"◀":[2,6,14,30,14,6,2],"▷":[8,12,14,15,14,12,8],"·":[0,0,0,4,0,0,0],"■":[0,30,30,30,30,0,0],"▼":[4,4,4,21,14,4,0]};
 FONT["$"] = [4, 15, 20, 14, 5, 30, 4];
 FONT["'"] = [4, 4, 8, 0, 0, 0, 0];
-// Cyrillic letters the Russian headline needs: lookalikes reuse the Latin glyphs, the rest are drawn
-for (const [ru, en] of ["ТT", "МM", "НH", "ЕE", "ОO", "ВB", "КK"]) FONT[ru] = FONT[en];
-FONT["Ы"] = [17, 17, 17, 29, 19, 19, 29];
-FONT["И"] = [17, 17, 19, 21, 25, 17, 17];
-FONT["Л"] = [7, 9, 9, 9, 9, 9, 17];
-FONT["Д"] = [6, 10, 10, 10, 10, 31, 17];
+// Cyrillic: lookalikes reuse the Latin glyphs, the rest are drawn on the same 5x7 grid
+for (const [ru, en] of ["АA", "ВB", "ЕE", "КK", "МM", "НH", "ОO", "РP", "СC", "ТT", "ХX"]) FONT[ru] = FONT[en];
+Object.assign(FONT, {
+  "Б": [31,16,16,30,17,17,30], "Г": [31,16,16,16,16,16,16], "Д": [6,10,10,10,10,31,17], "Ж": [21,21,21,14,21,21,21],
+  "З": [14,17,1,6,1,17,14], "И": [17,17,19,21,25,17,17], "Й": [10,4,17,19,21,25,17], "Л": [7,9,9,9,9,9,17],
+  "П": [31,17,17,17,17,17,17], "У": [17,17,17,15,1,17,14], "Ф": [4,14,21,21,21,14,4], "Ц": [18,18,18,18,18,31,1],
+  "Ч": [17,17,17,15,1,1,1], "Ш": [21,21,21,21,21,21,31], "Щ": [21,21,21,21,21,31,1], "Ы": [17,17,17,29,19,19,29],
+  "Ь": [16,16,16,30,17,17,30], "Э": [14,17,1,7,1,17,14], "Ю": [18,21,21,29,21,21,18], "Я": [15,17,17,15,5,9,17],
+});
+// Pixel labels in Russian. Names that are written on the plugin itself (ORACLE, CHORD, DICE...) stay as they are.
+const PX_RU = {
+  "DARK COSMIC SYNTH FOR FL STUDIO": "КОСМИЧЕСКИЙ СИНТ ДЛЯ FL STUDIO",
+  "▶ HEAR IT": "▶ ЗВУК", "■ STOP": "■ СТОП", "GET FREE LOOPS": "ЛУПЫ БЕСПЛАТНО",
+  "LISTEN": "ПОСЛУШАТЬ", "INSIDE": "ВНУТРИ", "80 SYNTHS": "80 СИНТОВ", "SPECS": "СИСТЕМА", "FAQ": "ВОПРОСЫ",
+  "FREE LOOPS VOL.1": "БЕСПЛАТНЫЕ ЛУПЫ", "▼ GET IT FREE": "▼ ЗАБРАТЬ", "FREE LOOPS": "ЛУПЫ ЗА $0", "GET": "ВЗЯТЬ",
+  "YOUR OWN PLUGIN": "СВОЙ ПЛАГИН", "FROM $199": "ОТ $199",
+};
+const pxText = text => lang !== "ru" ? text : PX_RU[text] || text.replace(/^BUY /, "КУПИТЬ ").replace(/^SOON /, "СКОРО ");
 
 /** Turns text into an SVG of the plugin's 5x7 pixel font (2 = glyph gap). */
 function pixelSvg(text, glow) {
@@ -525,7 +540,7 @@ function pixelSvg(text, glow) {
 
 function renderPixels(root = document) {
   root.querySelectorAll("[data-px]").forEach(el => {
-    const text = el.getAttribute("data-px");
+    const text = pxText(el.getAttribute("data-px"));
     const svg = pixelSvg(text, el.hasAttribute("data-glow"));
     el.replaceChildren(svg);
     if (!el.closest("[aria-hidden='true']") && !el.closest("button") && !el.closest("a")) {
@@ -534,8 +549,10 @@ function renderPixels(root = document) {
       s.textContent = text;
       el.appendChild(s);
     }
-    if (el.closest("a, button") && !el.closest("a, button").hasAttribute("aria-label")) {
-      el.closest("a, button").setAttribute("aria-label", text.replace(/[▶■]/g, "").trim());
+    const host = el.closest("a, button");
+    if (host && (!host.hasAttribute("aria-label") || host.dataset.autoLabel)) {
+      host.dataset.autoLabel = "1";
+      host.setAttribute("aria-label", text.replace(/[▶■▼]/g, "").trim());
     }
   });
 }
@@ -634,10 +651,10 @@ const T = {
     oracleIntro: "Генератор идей. Пишет в тёмных тональностях, подстраивается под синт и не сбивает поток.",
     oracle: [
       ["GEN", "Четыре мелодии под текущий синт: фригийский, минор, гармонический минор и не только."],
-      ["DRUMS", "Слот E: 808 со слайдами, роллы хэтов, снейр и клэп. Всегда в такт с мелодией."],
+      ["БАРАБАНЫ", "Слот E: 808 со слайдами, роллы хэтов, снейр и клэп. Всегда в такт с мелодией."],
       ["MUT + LOCK", "Вариации понравившегося слота. Замочки сохраняют удачные."],
       ["KEY / LEN", "Выбери тональность или доверь выбор ORACLE. 2, 4 или 8 тактов."],
-      ["DRAG", "Перетащи любой слот в FL Studio как WAV или MIDI. Барабаны выгружаются двумя дорожками: ударные и 808."],
+      ["ПЕРЕТАЩИ", "Перетащи любой слот в FL Studio как WAV или MIDI. Барабаны выгружаются двумя дорожками: ударные и 808."],
       ["ONE", "Сохраняй ваншоты текущего звука: ноту и аккорд."],
     ],
     oracleCap: "Клик по слоту включает его по кругу в темпе проекта. Зашло — тащи в проект.",
@@ -645,9 +662,9 @@ const T = {
       ["CHORD", "Одна клавиша играет целый аккорд: MIN, MIN7, MIN9, SUS2, SUS4, PHRYG, POWER, OCT.", "#8fa2ff"],
       ["SCALE LOCK", "Все ноты подтягиваются в тональность. Мимо не сыграешь.", "#8fe3ff"],
       ["DICE", "Бесконечные вариации любого синта в его же характере. [X] возвращает оригинал.", "#d4a8ff"],
-      ["7 KNOBS", "DARK · SPACE · DRIFT · DUST · GLOW · PUMP · VOL. PUMP качает в темп проекта, как сайдчейн.", "#a49ac4"],
-      ["PLAY THE WEB", "Води мышкой по паутине: играет глиссандо в тональности, каждая нота её зажигает.", "#ff6a7a"],
-      ["PRESETS", "STORE сохраняет звук со всеми ручками. Цветовые темы и визуализатор на всё окно.", "#8fe3ff"],
+      ["7 РУЧЕК", "DARK · SPACE · DRIFT · DUST · GLOW · PUMP · VOL. PUMP качает в темп проекта, как сайдчейн.", "#a49ac4"],
+      ["ПАУТИНА", "Води мышкой по паутине: играет глиссандо в тональности, каждая нота её зажигает.", "#ff6a7a"],
+      ["ПРЕСЕТЫ", "STORE сохраняет звук со всеми ручками. Цветовые темы и визуализатор на всё окно.", "#8fe3ff"],
       ["FOLLOW", "Рисуй аккорды в пиано-ролле: мелодия ORACLE и 808 на лету подстраиваются под каждый аккорд.", "#d4a8ff"],
       ["MIDI OUT", "Гони мелодии ORACLE, аккорды и 808 прямо в Serum, Vital или любой синт.", "#ff6a7a"],
     ],
@@ -665,7 +682,7 @@ const T = {
       ["Работает в FL Studio 12?", "Да, на Windows: VST3, 64 и 32 бита."],
       ["Можно использовать лупы в битах?", "Да. Всё, что ты сделал в VOIDWEB, включая лупы ORACLE, твоё, без роялти."],
     ],
-    legal: "FL Studio — товарный знак Image-Line. VST — товарный знак Steinberg Media Technologies GmbH. Audio Units — товарный знак Apple Inc. Не аффилировано.",
+    legal: "FL Studio — товарный знак Image-Line. VST — товарный знак Steinberg Media Technologies GmbH. Audio Units — товарный знак Apple Inc. VOIDWEB с этими компаниями не связан.",
     soon: "Оплата откроется совсем скоро. Загляни чуть позже!",
   },
 };
@@ -684,7 +701,6 @@ function buildCopy() {
 
   const headline = document.getElementById("headline");
   headline.innerHTML = t.headline.map(l => `<span data-px="${l}" data-glow></span>`).join(" ");
-  renderPixels(headline);
 
   const cards = document.getElementById("cards");
   cards.innerHTML = DEMOS.map(d => `
@@ -708,10 +724,7 @@ function buildCopy() {
   document.getElementById("faqList").innerHTML = t.faq.map(([q, a]) =>
     `<details><summary><span data-px="+"></span>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
-  renderPixels(document.getElementById("cards"));
-  renderPixels(document.getElementById("oracleList"));
-  renderPixels(document.getElementById("tiles"));
-  renderPixels(document.getElementById("faqList"));
+  renderPixels();
   wireDemos();
 }
 
@@ -797,8 +810,10 @@ const reel = document.getElementById("reel");
 const heroPlay = document.getElementById("heroPlay");
 function setHeroPlay(on) {
   heroPlay.setAttribute("aria-pressed", String(on));
-  heroPlay.setAttribute("aria-label", on ? "Stop" : "Hear it");
-  heroPlay.replaceChildren(pixelSvg(on ? "■ STOP" : "▶ HEAR IT"));
+  const label = document.createElement("span");
+  label.setAttribute("data-px", on ? "■ STOP" : "▶ HEAR IT");
+  heroPlay.replaceChildren(label);
+  renderPixels(heroPlay);
 }
 
 function stopDemo() {
@@ -879,7 +894,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const defaultTint = "#8fe3ff";
 let tint = hex(defaultTint), tintTo = tint.slice(), ramp = [];
-let S = 4, bw = 0, bh = 0, img = null, glow = null, neb = null, nodes = [], stars = [], time = 0, level = 0;
+let S = 4, bw = 0, bh = 0, img = null, glow = null, neb = null, quiet = null, nodes = [], stars = [], time = 0, level = 0;
 
 function setTint(h) { tintTo = hex(h); }
 function makeRamp() {
@@ -902,6 +917,7 @@ function resize() {
   img = ctx.createImageData(bw, bh);
   glow = new Float32Array(bw * bh);
   neb = new Float32Array(bw * bh);
+  quiet = new Float32Array(bw * bh).fill(1);
   const ph = Math.random() * 10;
   for (let y = 0; y < bh; y++)
     for (let x = 0; x < bw; x++) {
@@ -954,7 +970,31 @@ function step(dt) {
   if (level > 0.2 && Math.random() < level * 0.5 && nodes.length < 220)
     nodes.push(node(Math.random() * bw, Math.random() * bh, 0.6 + level * 0.4, 3 + Math.random() * 4));
 }
+// the web fades out under running text, with a soft edge, so it never crosses the letters
+const TEXT_ZONES = ".h-head, .h-lead, .h-act, .hero .badges, .plugin figcaption, .head, .list, .cap, #faqList, .final .note, .final .pays, footer .wrap";
+function makeQuiet() {
+  const soft = 9, low = 0.12;
+  quiet.fill(1);
+  for (const el of document.querySelectorAll(TEXT_ZONES)) {
+    const b = el.getBoundingClientRect();
+    if (!b.width || b.bottom < -40 || b.top > innerHeight + 40) continue;
+    const l = b.left / S - 2, t = b.top / S - 2, rt = b.right / S + 2, bt = b.bottom / S + 2;
+    const x0 = Math.max(0, Math.floor(l - soft)), x1 = Math.min(bw - 1, Math.ceil(rt + soft));
+    const y0 = Math.max(0, Math.floor(t - soft)), y1 = Math.min(bh - 1, Math.ceil(bt + soft));
+    for (let y = y0; y <= y1; y++) {
+      const dy = Math.max(t - y, 0, y - bt);
+      for (let x = x0; x <= x1; x++) {
+        const dx = Math.max(l - x, 0, x - rt);
+        const q = low + (1 - low) * Math.min(1, Math.sqrt(dx * dx + dy * dy) / soft);
+        const i = y * bw + x;
+        if (q < quiet[i]) quiet[i] = q;
+      }
+    }
+  }
+}
+let quietY = -1, quietAge = 0;
 function render(dt) {
+  if (scrollY !== quietY || ++quietAge > 12) { makeQuiet(); quietY = scrollY; quietAge = 0; }
   const keep = Math.exp(-dt * 5), f = 1 - keep;
   for (let i = 0; i < glow.length; i++) glow[i] *= keep;
   const maxD = 30 + level * 10, maxD2 = maxD * maxD;
@@ -990,7 +1030,7 @@ function render(dt) {
   for (let y = 0, i = 0, p = 0; y < bh; y++) {
     const by = (y & 3) * 4;
     for (let x = 0; x < bw; x++, i++, p += 4) {
-      const v = glow[i] * 0.7 + neb[i] * nebAmt;
+      const v = (glow[i] * 0.7 + neb[i] * nebAmt) * quiet[i];
       let k = (v * 7 + BAYER[by + (x & 3)] - 0.5) | 0;
       if (k < 0) k = 0; else if (k > 7) k = 7;
       const c = ramp[k];
@@ -1037,7 +1077,6 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 
 if (reduceMotion) { reel.autoplay = false; reel.pause(); }
 wireBuy();
-renderPixels();
 buildCopy();
 resize();
 makeRamp();
