@@ -107,6 +107,13 @@ header.top .btn { padding: 9px 14px; min-height: 38px; }
 .lead { font-size: 17px; color: var(--text); max-width: 34em; margin: 22px 0 0; }
 .lead b { color: var(--white); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
+.m-only { display: none !important; }
+.lead.m-only { margin-top: 18px; }
+.custom { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; padding: 24px; border: 1px solid var(--line); background: var(--panel); text-align: left; }
+.custom[hidden] { display: none; }
+.custom .px { --s: 3px; color: var(--white); }
+.custom p { margin: 12px 0 0; font-size: 14px; max-width: 40em; }
+.custom .ghost .px { color: inherit; }
 .note { color: var(--dim); font-size: 13px; margin-top: 14px; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .launch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; padding: 12px 14px; border: 1px dashed var(--accent); background: rgba(4,5,9,.7); max-width: 34em; }
@@ -225,6 +232,7 @@ footer p { margin: 4px 0; }
 }
 .stick.show { transform: none; }
 .stick .px { --s: 3px; color: var(--white); }
+.stick .btn .px { color: inherit; }
 .stick .btn { padding: 12px 18px; min-height: 46px; }
 @media (min-width: 900px) { .stick { display: none; } }
 
@@ -253,6 +261,15 @@ footer p { margin: 4px 0; }
   .list li { grid-template-columns: 1fr; gap: 4px; }
   .btn.big { width: 100%; }
   .cta .ghost { width: 100%; justify-content: center; }
+  /* phones: the plugin runs on a computer, so offer sound and the free loops first */
+  .d-only { display: none !important; }
+  .m-only { display: inline-flex !important; }
+  p.m-only, div.m-only { display: block !important; }
+  .hero { padding-top: 84px; }
+  .hero .wordmark { width: min(100%, 300px); }
+  .hero .tagline { margin-top: 18px; }
+  .hero .cta { margin-top: 22px; }
+  .hero .cta .btn.big .px { --s: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -271,7 +288,7 @@ footer p { margin: 4px 0; }
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="ru" aria-pressed="false">RU</button>
         </div>
-        <a class="btn step" data-buy href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
+        <a class="btn step" data-buy data-place="header" href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
       </div>
     </div>
   </header>
@@ -283,14 +300,18 @@ footer p { margin: 4px 0; }
           <h1 class="sr">VOIDWEB — dark cosmic synth for FL Studio</h1>
           <div class="wordmark" data-px="VOIDWEB" data-glow aria-hidden="true"></div>
           <div class="tagline" data-px="DARK COSMIC SYNTH FOR FL STUDIO" aria-hidden="true"></div>
-          <p class="lead" data-i18n="lead"></p>
+          <p class="lead d-only" data-i18n="lead"></p>
+          <p class="lead m-only" data-i18n="leadPhone"></p>
           <div class="launch" hidden><span class="tag" data-px="LAUNCH -30%"></span><span class="ltxt" data-i18n="launch"></span></div>
           <div class="cta">
-            <a class="btn big step" id="heroBuy" data-buy href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
-            <a class="ghost step" href="#listen"><span data-px="▶ LISTEN"></span></a>
+            <button class="ghost step m-only" type="button" id="heroPlay" aria-pressed="false"><span data-px="▶ HEAR IT"></span></button>
+            <a class="btn big step m-only" data-free data-place="hero" href="#"><span data-px="GET FREE LOOPS"></span></a>
+            <a class="btn big step d-only" data-buy data-place="hero" href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
+            <a class="ghost step d-only" href="#listen"><span data-px="▶ LISTEN"></span></a>
           </div>
-          <div class="note" data-i18n="instant"></div>
-          <div class="pays"><span class="lbl" data-i18n="payWith"></span><span class="pay">Apple Pay</span><span class="pay">Google Pay</span><span class="pay" data-i18n="payCard"></span></div>
+          <div class="note m-only" data-i18n="freeNote"></div>
+          <div class="note d-only" data-i18n="instant"></div>
+          <div class="pays d-only"><span class="lbl" data-i18n="payWith"></span><span class="pay">Apple Pay</span><span class="pay">Google Pay</span><span class="pay" data-i18n="payCard"></span></div>
           <div class="badges">
             <span class="badge">VST3</span><span class="badge">AU</span><span class="badge">WINDOWS 10 / 11</span><span class="badge">macOS 11+</span><span class="badge">FL STUDIO 12+</span>
           </div>
@@ -315,7 +336,7 @@ footer p { margin: 4px 0; }
         <div class="cards" id="cards"></div>
         <div class="freebie">
           <div><span data-px="FREE LOOPS VOL.1"></span><p data-i18n="free"></p></div>
-          <a class="ghost step" href="https://sashahristenko.gumroad.com/l/voidweb-free-loops"><span data-px="▼ GET IT FREE"></span></a>
+          <a class="ghost step" data-free data-place="listen" href="#"><span data-px="▼ GET IT FREE"></span></a>
         </div>
       </div>
     </section>
@@ -393,10 +414,14 @@ footer p { margin: 4px 0; }
         <div class="lineup" data-px="ENTER THE VOID" aria-hidden="true"></div>
         <div class="launch" hidden><span class="tag" data-px="LAUNCH -30%"></span><span class="ltxt" data-i18n="launch"></span></div>
         <div class="cta" style="margin-top:32px">
-          <a class="btn big step" data-buy href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
+          <a class="btn big step" data-buy data-place="final" href="#"><span data-px="BUY $9.99" data-buy-label></span></a>
         </div>
         <div class="note" data-i18n="instant"></div>
         <div class="pays"><span class="lbl" data-i18n="payWith"></span><span class="pay">Apple Pay</span><span class="pay">Google Pay</span><span class="pay" data-i18n="payCard"></span></div>
+        <div class="custom" id="custom" hidden>
+          <div><span data-px="YOUR OWN PLUGIN"></span><p data-i18n="custom"></p></div>
+          <a class="ghost step" id="customLink" href="#"><span data-px="FROM $400"></span></a>
+        </div>
       </div>
     </div>
   </main>
@@ -410,15 +435,21 @@ footer p { margin: 4px 0; }
 </div>
 
 <div class="stick" id="stick" aria-hidden="true">
-  <span id="stickLabel" data-px="VOIDWEB $9.99"></span>
-  <a class="btn step" data-buy href="#" tabindex="-1"><span data-px="BUY" data-buy-short></span></a>
+  <span data-px="FREE LOOPS"></span>
+  <a class="btn step" data-free data-place="sticky" href="#" tabindex="-1"><span data-px="GET"></span></a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ---------------------------------------------------------------------------------------------
 // Paste the Gumroad product link here, e.g. "https://yourname.gumroad.com/l/voidweb"
-const BUY_URL = "https://sashahristenko.gumroad.com/l/voidweb?wanted=true";
+// (the product page, not "?wanted=true": a bare checkout with VAT on top scares people off)
+const BUY_URL = "https://sashahristenko.gumroad.com/l/voidweb";
+const FREE_URL = "https://sashahristenko.gumroad.com/l/voidweb-free-loops";
+// Where "your own plugin" requests go: "mailto:..." or "https://t.me/...". Empty = the block stays hidden.
+const CUSTOM_URL = "mailto:sashakhristenko@icloud.com?subject=Custom%20plugin";
+// GoatCounter site code (the part before .goatcounter.com). Empty = no statistics are collected.
+const STATS = "";
 const PRICE = "$9.99";
 // Launch week: the LAUNCH code (-30%) is applied by the link itself; the site switches back on its own afterwards.
 const LAUNCH = { url: "https://sashahristenko.gumroad.com/l/voidweb/LAUNCH?wanted=true", price: "$6.99", ends: Date.parse("2026-11-16T07:59:00Z") };
@@ -507,7 +538,10 @@ const DEMOS = [
 const T = {
   en: {
     lead: "<b>80 dark synths</b> from slow ambient pads to hazy plugg leads, <b>ORACLE</b> that writes melodies and 808 drums in one click, and a <b>cosmic web</b> that lives off your sound.",
-    instant: "Instant download after payment · Windows + Mac · VST3 / AU",
+    instant: "Instant download after payment · VAT may be added at checkout · Windows + Mac · VST3 / AU",
+    leadPhone: "Makes dark melodies and 808 drums in one click. It's a plugin for your <b>computer</b>, so on your phone: hear it and take <b>24 free loops and one-shots</b>.",
+    freeNote: "Free, WAV, royalty-free. Enter 0 and your email: the link will be waiting on your computer.",
+    custom: "Want a synth with your sounds, your name and your look? I build custom VST3 / AU plugins for producers and kit makers. Simple synths, romplers and effects.",
     payWith: "Pay with",
     free: "Not ready yet? Grab 12 melodic loops, 4 drum loops with 808s and 8 one-shots made with VOIDWEB. WAV, royalty-free, pay what you want from $0.",
     launch: "Launch week: <b>$6.99</b> <s>$9.99</s> until Nov 15. The LAUNCH code is already applied at checkout.",
@@ -560,7 +594,10 @@ const T = {
   },
   ru: {
     lead: "<b>80 тёмных синтов</b> от медленных эмбиент-пэдов до мутных плагг-лидов, <b>ORACLE</b>, который пишет мелодии и барабаны с 808 в один клик, и <b>космическая паутина</b>, которая живёт от твоего звука.",
-    instant: "Скачивание сразу после оплаты · Windows + Mac · VST3 / AU",
+    instant: "Скачивание сразу после оплаты · при оплате может добавиться НДС · Windows + Mac · VST3 / AU",
+    leadPhone: "Пишет тёмные мелодии и барабаны с 808 в один клик. Это плагин для <b>компьютера</b>, а с телефона можно послушать и забрать <b>24 бесплатных лупа и ваншота</b>.",
+    freeNote: "Бесплатно, WAV, без роялти. Впиши 0 и почту: ссылка будет ждать тебя на компьютере.",
+    custom: "Хочешь синт со своими звуками, именем и дизайном? Делаю плагины VST3 / AU на заказ для продюсеров и авторов китов. Простые синты, ромплеры и эффекты.",
     payWith: "Оплата:",
     free: "Пока не готов покупать? Забери 12 мелодических лупов, 4 барабанных лупа с 808 и 8 ваншотов, сделанных в VOIDWEB. WAV, без роялти, бесплатно (или сколько не жалко).",
     launch: "Неделя запуска: <b>$6.99</b> <s>$9.99</s> до 15 ноября. Код LAUNCH уже применён в оплате.",
@@ -665,11 +702,31 @@ function wireBuy() {
     else { a.href = "#"; a.classList.add("soon"); }
   });
   document.querySelectorAll("[data-buy-label]").forEach(el => el.setAttribute("data-px", url ? `BUY ${price}` : `SOON ${price}`));
-  document.querySelectorAll("[data-buy-short]").forEach(el => el.setAttribute("data-px", url ? "BUY" : "SOON"));
-  const stickLabel = document.getElementById("stickLabel");
-  if (stickLabel) stickLabel.setAttribute("data-px", `VOIDWEB ${price}`);
+  document.querySelectorAll("[data-free]").forEach(a => { a.href = FREE_URL; });
+  if (CUSTOM_URL) {
+    document.getElementById("customLink").href = CUSTOM_URL;
+    document.getElementById("custom").hidden = false;
+  }
   document.querySelectorAll(".launch").forEach(el => { el.hidden = !sale; });
 }
+
+// statistics: page views plus a few named clicks, no cookies
+function track(name) {
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+}
+if (STATS) {
+  const sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = `https://${STATS}.goatcounter.com/count`;
+  document.head.appendChild(sc);
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("[data-free], [data-buy], #customLink");
+  if (!link) return;
+  track(link.id === "customLink" ? "click-custom" : `click-${link.hasAttribute("data-free") ? "free" : "buy"}-${link.dataset.place}`);
+});
+
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-buy]");
   if (a && !BUY_URL) { e.preventDefault(); toast(T[lang].soon); }
@@ -713,6 +770,13 @@ const players = {};
 let current = null;
 const reel = document.getElementById("reel");
 const soundBtn = document.getElementById("soundBtn");
+const heroPlay = document.getElementById("heroPlay");
+function setHeroPlay(on) {
+  heroPlay.setAttribute("aria-pressed", String(on));
+  heroPlay.setAttribute("aria-label", on ? "Stop" : "Hear it");
+  heroPlay.replaceChildren(pixelSvg(on ? "■ STOP" : "▶ HEAR IT"));
+}
+heroPlay.addEventListener("click", () => document.querySelector('.card[data-demo="beat"] .play').click());
 
 function stopDemo() {
   if (!current) return;
@@ -722,6 +786,7 @@ function stopDemo() {
   card.classList.remove("on");
   card.querySelector(".play").replaceChildren(pixelSvg("▶"));
   card.querySelectorAll(".meter i").forEach(i => i.classList.remove("lit"));
+  if (current.id === "beat") setHeroPlay(false);
   current = null;
   setTint(defaultTint);
 }
@@ -746,6 +811,8 @@ function wireDemos() {
       audio.currentTime = 0;
       audio.play().catch(() => {});
       current = { id, audio, card };
+      if (id === "beat") setHeroPlay(true);
+      track(`play-${id}`);
       card.classList.add("on");
       card.querySelector(".play").replaceChildren(pixelSvg("■"));
       setTint(d.tint);
@@ -768,7 +835,7 @@ function setReelSound(on) {
   soundBtn.setAttribute("aria-label", on ? "Mute video" : "Video sound on");
   soundBtn.replaceChildren(pixelSvg(on ? "■ MUTE" : "▶ SOUND"));
 }
-soundBtn.addEventListener("click", () => setReelSound(reel.muted));
+soundBtn.addEventListener("click", () => { if (reel.muted) track("play-reel"); setReelSound(reel.muted); });
 
 function tickMeters() {
   if (current) {
@@ -928,14 +995,14 @@ addEventListener("pointerdown", e => {
   for (let k = 0; k < 4; k++) nodes.push(node(x + (Math.random() - 0.5) * 10, y + (Math.random() - 0.5) * 10, 1, 4 + Math.random() * 3));
 });
 
-// sticky buy bar once the hero button scrolls away
+// phones: sticky free-loops bar once the hero buttons scroll away
 const stick = document.getElementById("stick");
 new IntersectionObserver(([e]) => {
   const show = !e.isIntersecting && e.boundingClientRect.top < 0;
   stick.classList.toggle("show", show);
   stick.setAttribute("aria-hidden", String(!show));
   stick.querySelector("a").tabIndex = show ? 0 : -1;
-}).observe(document.getElementById("heroBuy"));
+}).observe(document.querySelector(".hero .cta"));
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang;
