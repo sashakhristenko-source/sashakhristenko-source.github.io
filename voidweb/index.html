@@ -715,6 +715,7 @@ function track(name) {
   if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
 }
 if (STATS) {
+  window.goatcounter = { path: location.pathname }; // ad links add a unique tail (ttclid), count them as one page
   const sc = document.createElement("script");
   sc.async = true;
   sc.src = "https://gc.zgo.at/count.js";
